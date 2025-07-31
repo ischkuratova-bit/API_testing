@@ -1,128 +1,135 @@
 # API testing (AQA)
 
-В этом проекте ты разберешься, какие библиотеки на Java обычно используются для тестирования API. Ты познакомишься с такими инструментами для обработки HTTP-взаимодействия, как OkHttp, Retrofit и REST Assured. Ты научишься работать как с дата-классами, так и с record-ами и узнаешь, как сериализовать DTO при помощи библиотек Jackson и Gson.
+In this project you'll explore which Java libraries are commonly used for API testing. You'll practice HTTP interaction tools such as OKHTTP, Retrofit, and REST-Assured. You'll learn how to work with both data classes and records, and discover how to serialize DTOs using Jackson and Gson.
 
-💡 [Нажми сюда](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624), **чтобы оставить отзыв на этот проект**. Это анонимно и поможет нашей команде «Школы 21» сделать обучение по этому проекту лучше. Рекомендуем заполнить опрос сразу после выполнения проекта.
+💡 [Press here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave feedback on this project.** It's anonymous and will help our «School 21» team improve the learning experience. We recommend completing the survey immediately after finishing the project.
 
 ## Contents
 
-  - [Глава 1](#глава-1)
-    - [1.1. Общая инструкция](#11-общая-инструкция)
-  - [Глава 2](#глава-2)
-    - [2.1. Введение](#21-введение)
-  - [Глава 3](#глава-3)
-    - [3.1. Что такое API](#31-что-такое-api)
+  - [Chapter 1](#chapter-1)
+  - [1.1. General instructions](#11-general-instructions)
+  - [Chapter 2](#chapter-2)
+    - [2.1. Introduction](#21-introduction)
+  - [Chapter 3](#chapter-3)
+    - [3.1. What is API](#31-what-is-api)
     - [3.2. OkHttp](#32-okhttp)
+      - [Client and Request Setup](#client-and-request-setup)
+      - [Sending Requests](#sending-requests)
+      - [Reading Responses](#reading-responses)
     - [3.3. REST](#33-rest)
-    - [3.4. REST Assured](#34-rest-assured)
+    - [3.4. REST-Assured](#34-rest-assured)
     - [3.5. Retrofit](#35-retrofit)
-  - [Глава 4](#глава-4)
-    - [4.1. Начало работы с фреймворком](#41-начало-работы-с-фреймворком)
-    - [Задание 1. Работа с OkHttp](#задание-1-работа-с-okhttp)
-    - [Задание 2. Работа с REST Assured](#задание-2-работа-с-rest-assured)
-    - [Задание 3. Работа с Retrofit](#задание-3-работа-с-retrofit)
+  - [Chapter 4](#chapter-4)
+    - [4.1. Framework Setup](#41-framework-setup)
+    - [Task 1. Working with OKHTTP](#task-1-working-with-okhttp)
+    - [Task 2. REST-Assured with Java Records](#task-2-rest-assured-with-java-records)
+    - [Task 3. Retrofit with Gson](#task-3-retrofit-with-gson)
 
-## Глава 1 
-### 1.1. Общая инструкция 
+## Chapter 1
 
-Как учиться в «Школе 21»: 
+## 1.1. General instructions
 
-1. В «Школе 21» тебя ждет уникальный образовательный опыт с большим количеством свободы. Ты получаешь задачу и самостоятельно находишь информацию, чтобы ее решить. Можешь использовать все доступные средства поиска информации - ресурсы Интернета не ограничены. Но внимательно относись к источникам информации (например, если используешь нейросети): проверяй, думай, анализируй, сравнивай. 
-2. Взаимообучение (Peer-to-Peer, P2P) — это обмен знаниями и опытом с другими пирами, где каждый выступает и учителем, и учеником. Такой подход позволяет глубже понять материал, учась друг у друга.  
-3. Чувствуй себя свободно и проси о помощи — вокруг тебя те, кто тоже впервые проходят этот путь. Делись своим опытом и идеями с другими. Присоединяйся к RocketChat, чтобы быть в курсе всех новостей от нашего сообщества.  
-4. Твое обучение не будет иметь никакого смысла, если ты будешь копировать чужие решения. Если пользуешься помощью других — всегда разбирайся до конца, почему, как и зачем. Не бойся ошибиться.   
-5. Кажется, что задача невыполнима? Сделай перерыв, проветрись, перезагрузи голову — это помогало многим. Возможно, после этого решение придет само собой.  
-6. Важен не только результат обучения, но и сам процесс. Нужно не просто решить задачу, а понять, КАК ее решить. 
+How to learn at «School 21»:
 
+1. «School 21» might feel different from your previous educational experiences. It emphasizes high autonomy: you’re given a task, and you must complete it. Throughout the course, you are expected to delve deeper into the subject and solve problems. Use all available means to find information-the resources of the internet are limitless. Be mindful of your sources (for example, if you use AI tools): verify, think, analyze, and compare.
+2. You will need to present your solution to other students and receive feedback from them. Peer-to-peer (P2P) learning is a process where students exchange knowledge and experience, simultaneously acting as both mentors and learners. This way you can learn not only from materials but also from each other.
+3. Don’t hesitate to ask for help: around you are peers who are also navigating this path for the first time. Likewise, don’t be afraid to respond to requests for help-your experience is valuable and useful, so share it openly with others. Join RocketChat to stay updated with the latest community announcements.
+4. Your learning will be meaningless if you simply copy others’ solutions. If you receive help, always make sure you fully understand the _why_, _how_, and _purpose_ behind it. Don’t be afraid to make mistakes.
+5. If you’re stuck on something and feel like you’ve tried everything but still don’t know what to do-just take a break! Believe it or not, this advice has helped many professionals in their work. Step away, clear your mind, and the right solution might just come to you next time!
+6. The learning process is just as important as the result. It’s not just about solving the task-it’s about understanding _how_ to solve it.
 
-Как работать с проектом: 
+How to work with the project:
 
-- Перед выполнением проект необходимо склонировать с GitLab в одноименный репозиторий.
-- Все файлы с кодом необходимо создавать в папке `src/` склонированного репозитория.
-- После клонирования проекта необходимо создать ветку `develop` и вести разработку в ней. После этого пушить в GitLab также нужно ветку `develop`.
-- В твоей директории не должно быть иных файлов, кроме тех, что обозначены в заданиях.
+1. Before starting, clone the project from GitLab into a repository of the same name.
+2. All code files must be created in the `src/` folder of the cloned repository.
+3. After cloning, create a `develop` branch and push changes to it in GitLab. Push to GitLab in the `develop` branch as well.
 
-## Глава 2
+## Chapter 2
 
-### 2.1. Введение
+### 2.1. Introduction
 
-При трудоустройстве инженером по автоматизированному тестированию в различные компании твой скоуп обязанностей будет уникальным для конкретного проекта, но, как ни крути, одна вещь будет неизменной — тебе придется писать API-тесты. И в этом проекте ты освоишь самые популярные и востребованные на рынке библиотеки для тестирования API на Java.
+As an automation test engineer, your responsibilities will vary depending on the project. One thing will always stay the same, though: you’ll have to write API tests.
 
-Начнешь с HTTP — базового и простого HTTP-клиента, затем поработаешь с Gherkin-синтаксисом, описывая тесты на Rest Assured, и в финале познакомишься с Retrofit — инструментом для тестирования API в enterprise-масштабах. 
+In this project, you will master the most commonly used Java libraries for API testing.
 
-В общем, самое нужное, чтобы чувствовать себя уверенно в мире API-тестирования. Поехали!  
+You will start with a basic HTTP client, then work with Gherkin syntax in Rest-Assured, and finally explore Retrofit, a tool for enterprise-scale API testing.
 
-## Глава 3
+In short, this project will cover everything you need to know to feel confident in the world of API testing. Let's go!
 
-### 3.1. Что такое API
+## Chapter 3
 
-Слово «API» мелькает в вакансиях даже для начинающих тестировщиков. То REST API, то SOAP API, то просто API. Что же это за зверь такой? Давай разбираться!
+### 3.1. What is API?
 
-«А зачем это мне? Я ведь web тестирую! Вот если пойду в автоматизацию, тогда да… Ну, еще это в enterprise тестируют, я слышал…» —  скажешь ты. 
+The term "API" appears in job postings, even those for junior testers. REST API, SOAP API, etc. So, what are these? Let's break it down!
 
-А вот и нет! Про API полезно знать любому тестировщику. Потому что API — это то, как системы взаимодействуют между собой. И это взаимодействие ты можешь видеть каждый день даже на самых простых и захудалых сайтах.
+"But why do I need to know about it? I only test web apps! Maybe if I move into automation, but I’ve heard it’s mostly used in enterprise testing..."
 
-API — это программный интерфейс, который описывает, как одна компьютерная программа взаимодействует с другими программами (в противоположность пользовательскому интерфейсу, который используется для взаимодействия программы с конечным пользователем). Обычно API входит в описание интернет-протокола (например, SCI), программного каркаса (фреймворк) или стандарта вызовов функций операционной системы. Часто реализуется отдельной программной библиотекой или сервисом операционной системы. API используют программисты при написании всевозможных приложений.
+Not exactly. Understanding APIs is useful for any tester. An API defines system interactions, which you encounter daily, even on the simplest websites.
 
-API упрощает процесс программирования при создании приложений. Он абстрагирует базовую реализацию и предоставляет только необходимые разработчику объекты или действия. 
+An API is a software interface that defines how programs interact with other programs, unlike a UI, which facilitates interaction between a program and an end user. Typically, an API is part of an Internet protocol (e.g., SCI), a software framework, or an operating system (OS) function call standard. APIs are often implemented as separate libraries or OS services. Developers use APIs when building all kinds of applications.
 
-Например, если графический интерфейс для почтового клиента может предоставить пользователю кнопку, которая выбирает и выделяет новые письма, то API для ввода/вывода файлов может дать разработчику функцию, копирующую файл из одного места в другое. Разработчику при этом не нужно понимать операции файловой системы, которые происходят за кулисами.
+APIs simplify programming by abstracting implementations and exposing only the necessary objects and actions. For instance, a UI for an email client might provide a "New Messages" button to highlight new emails. Similarly, a file I/O API might provide developers with a function to copy a file from one location to another without requiring them to understand the underlying file system operations.
 
-Проще говоря, API — это способ взаимодействия программного кода с другими программными компонентами. То есть API позволяет одной компьютерной программе (например, боту или сайту) использовать функции другой программы.
+In short, an API enables interaction between software components. It allows one computer program (such as a bot or website) to use the functionality of another program.
 
-Как инженер по автоматизации тестирования ты всегда будешь тестировать API — на любом проекте в том или ином виде. Далее рассмотрим самые востребованные инструменты на рынке, которые помогут тебе в этом процессе.
+As an AQA engineer, you'll always be testing APIs in one form or another.
+
+Next, let's explore the most in-demand tools on the market that will help you master this process.
 
 ### 3.2. OkHttp
 
-Когда стоит задача по проверке сетевых взаимодействий в приложениях, то универсальный инструмент — **OkHttp**. OkHttp — это библиотека с открытым исходным кодом, которая работает как HTTP-клиент для Java и Kotlin.
+OkHttp is a universal tool for testing network interactions in applications.
 
-OkHttp позволяет легко отправлять HTTP-запросы и проверять ответы от сервера и предлагает интуитивно понятный API.
+It is an open-source library that serves as an HTTP client for Java and Kotlin. It simplifies sending HTTP requests and validating server responses with its intuitive API. OkHttp supports modern protocols (HTTP/1.1 and HTTP/2) and all core HTTP methods (GET, POST, PUT, and DELETE).
 
-Она поддерживает современные протоколы, включая HTTP/1.1 и HTTP/2, а также все основные HTTP-методы (GET, POST, PUT, DELETE и другие).
+OkHttp efficiently handles concurrent requests and offers additional features, including request/response caching, connection pooling, and authentication.
 
-Библиотека хорошо справляется с обработкой сразу нескольких запросов и предоставляет дополнительные функции: кеширование запросов/ответов, пул соединений для оптимизации подключений, аутентификацию и др.
+#### Client and Request Setup
 
-#### Настройка клиента и запроса для подготовки среды, в которой будут выполняться и обрабатываться запросы для тестирования API
+The OkHttpClient class sends HTTP requests and handles responses.
 
-Класс `OkHttpClient` — клиент для отправки HTTP-запросов и обработки ответов.
+`OkHttpClient.Builder` is a class used to configure a client, set up caching and authentication, add interceptors, configure timeouts, and more. Once configuration is complete, call the `build()` method, which returns an instance of the `OkHttpClient` class.
 
-`OkHttpClient.Builder` — класс для настройки клиента под свои требования: настройка кеша, аутентификации, добавления перехватчиков, установки тайм-аутов и др. Когда настройка завершена, вызывается метод `build()`, который возвращает экземпляр класса `OkHttpClient`.
+For more efficient use of OkHttp, create a single instance of `OkHttpClient` and reuse it for all requests. Each client has its own connection and thread pool. Reusing them reduces latency and saves memory resources. Creating a new client for each request wastes resources because the connection and thread pools remain underutilized.
 
-**Совет по более эффективному использованию OkHttp**: создай один экземпляр `OkHttpClient` и используй его для всех запросов. У каждого клиента есть свой пул соединений и потоков. Повторное использование этих пулов снижает задержки и экономит ресурсы памяти. А создание клиентов для каждого запроса — это трата ресурсов, т. к. пулы соединений и потоков останутся неиспользованными.
+#### Sending Requests
 
-#### Отправка запроса
+The `newCall` method in the `OkHttpClient` class is used to prepare a request for future execution. It takes a `Request` object and returns a `Call` object.
 
-Метод `newCall` в классе `OkHttpClient` используется для подготовки запроса к выполнению в будущем. Принимает объект `Request` и возвращает объект `Call`.
+The `Call` class represents an executable request. This request can be canceled and cannot be executed more than once because each instance of the class represents a single request/response pair.
 
-Класс `Call` — это запрос, готовый к выполнению. Этот запрос можно отменить, и его нельзя выполнить более одного раза, т. к. экземпляр класса представляет одну пару запрос/ответ. Запрос можно выполнить двумя методами:
+There are two ways to execute the request:
 
-- `execute()` — для синхронного выполнения запроса. Этот метод сразу же запускает запрос и блокирует текущий поток до тех пор, пока не будет получен ответ или не произойдет ошибка;
-- `enqueue()` — для асинхронного выполнения запроса. Метод планирует запрос на будущее, и диспетчер решает, когда его выполнить. После выполнения клиент получает ответ или информацию об ошибке.
+- `execute()` — synchronous It blocks the thread until the response or error is received.
+- `enqueue()` — asynchronous. It schedules the request, and the dispatcher determines when to execute it. Once the request is complete, the client receives the response or error information.
 
-#### Чтение ответа для проверки, насколько API корректно работает и возвращает ожидаемые данные
+#### Reading Responses
 
-HTTP-ответ представлен классом `Response`. Тело ответа можно прочитать только один раз, а затем оно становится недоступным. Остальные свойства ответа неизменяемы.
+The HTTP response is represented by the Response class. The response body can be read once, after which it becomes unavailable. All other response properties are immutable.
 
-Чтобы проверить, насколько успешно прошел запрос к серверу, используется метод `isSuccessful()` класса `Response`. Метод проверяет код состояния (status code) HTTP-ответа.
+To check if the request to the server was successful, use the `isSuccessful()` method. This method checks the status code of the HTTP response.
 
-Если код находится в диапазоне 200–300, то запрос успешен (значение true).
+If the code falls within the range of 200–300, the request is considered successful and returns true.
 
-Все, что за пределами этого диапазона, указывает на неуспех запроса (метод возвращает значение false).
+Any code outside this range indicates a failed request (the method returns false).
 
 ### 3.3. REST
 
-Что такое REST?
+What is REST?
 
-**REST (Representational State Transfer)** — это набор принципов и правил, определяющих, как компоненты распределенных систем должны обмениваться данными между собой. Если говорить проще, это «каркас», состоящий из архитектурных правил, который помогает проектировать приложения так, чтобы их легко можно было масштабировать и адаптировать под новые задачи.
+REST (Representational State Transfer) is a set of principles and guidelines that define how components of distributed systems should exchange data.
 
-Если функциональность, которую создает разработчик, соответствует принципам REST, то ее называют **RESTful**.
+In other words, it is a "framework" of architectural rules that helps to create applications that are scalable and adaptable to new requirements.
+
+REST-compliant functionality is called RESTful.
 
 ![rest](misc/images/restfull.png)
 
-REST architecture — [источник](https://habr.com/ru/companies/alfa/articles/745854/).
+REST-architecture. Source: [_https://habr.com/ru/companies/alfa/articles/745854/_](https://habr.com/ru/companies/alfa/articles/745854/)
 
-### 3.4. REST Assured
-REST Assured — это инструмент для тестирования API, который интегрируется в Java-тесты. Посмотри на базовую его использования:
+### 3.4. REST-Assured
+
+REST-Assured is a tool for API testing that integrates with Java tests. Here's its basic usage:
 
 ```
 given()
@@ -133,101 +140,104 @@ given()
     .body();
 ```
 
-Ключевые слова given, when и then формируют сценарий запроса:
+Keywords of the request scenario:
 
-- given задает параметры запроса (заголовки, тело, авторизацию);
-- when указывает HTTP-метод и эндпоинт для обращения;
-- then описывает проверки ответа (статус, структуру данных, заголовки).
+- given — sets request parameters (headers, body, authentication).
+- when — specifies the HTTP method and endpoint to call.
+- then — defines response assertions (status code, data structure, headers).
 
-Дополнительно можно преобразовать тело ответа в объекты `JsonPath` или `XmlPath` для последующего анализа данных.
+You can also parse the response body into `JsonPath` or `XmlPath` objects for further data analysis.
 
-В реальных сценариях тесты сложнее: добавляются заголовки, авторизация, тело запроса и другие параметры.
+In real-world scenarios, tests are more complex and include headers, authentication, request bodies, and other parameters.
 
-_Практический совет_: если API не имеет множества уникальных ресурсов с особыми требованиями, то для упрощения работы в код можно добавить хелперы или общие классы — например, шаблоны для повторяющихся запросов или отдельные методы для валидации ответов.
+**PRO-tip**: If the API lacks unique resources with special requirements, you can simplify your code by introducing helpers or utility classes, such as templates for repetitive requests or dedicated methods for response validation.
 
 ### 3.5. Retrofit
 
-**Retrofit** — это REST-клиент для Java и Android, который упрощает отправку и получение структурированных данных (например, JSON или XML) через веб-сервисы.
+Retrofit is a Java/Android REST client that simplifies the exchange of structured data (JSON/XML).
 
-Ключевая особенность Retrofit — гибкость: ты можешь выбрать конвертер для сериализации данных (стандартно используется Gson для JSON, но можно подключить кастомные решения для XML или других форматов).
+Its flexibility is Retrofit's key feature: you can choose a converter for data serialization. Gson is used by default for JSON, but you can integrate custom solutions for XML or other formats.
 
-Для выполнения HTTP-запросов Retrofit задействует библиотеку OkHttp. 
+Retrofit uses the OkHttp library to execute HTTP requests.
 
-Для написания автотестов с помощью Retrofit тебе понадобятся как минимум три класса:
+To write automated tests with Retrofit, you need at least three classes:
 
-- сервисный класс — здесь объявляются методы для взаимодействия с API (эндпоинты, параметры запросов);
-- базовый класс клиента — настраивает Retrofit (URL, конвертеры, таймауты);
-- тестовый класс — реализует сценарии проверки API (вызов методов, валидация ответов).
+- A service class — defines methods for interacting with the API (endpoints and request parameters).
+- A base client class — configures Retrofit (URL, converters, timeouts).
+- A test class — implements API test scenarios (calling methods and validating responses).
 
-Архитектура приложений на Retrofit может варьироваться, но техническая основа остается неизменной. В рамках текущего проекта мы сосредоточимся на минимальной, но функциональной реализации — этого будет более чем достаточно, чтобы понять принципы работы фреймворка тестирования API, которые едины для любых архитектурных решений.
+Although the architecture of applications using Retrofit can vary, the technical foundation remains the same.
 
-## Глава 4
+In the current project, you will focus on a minimal yet functional implementation, which will provide a solid foundation for understanding the principles of the API testing framework.
 
-### 4.1. Начало работы с фреймворком
+## Chapter 4
 
-Общие рекомендации к выполнению заданий проекта:
+### 4.1. Framework Setup
 
-- Код необходимо писать на языке Java версии 21.
-- Все, что не связано с тестами (хелперы, функциональные методы, структурные классы и т. д.), должно находиться в папке src/main.
-- При разработке приложения требуется использовать такие архитектурные принципы, как **SOLID**, **DRY** и **KISS**. Старайся выделять объекты таким образом, чтобы как можно меньше требовалось их переписывать или затрагивать каким-либо иным образом и не увеличивать тем самым вероятность внести ошибку в уже используемую часть кода.
-- Все тесты должны иметь говорящее описание над ними, содержащееся в соответствующей аннотации.
-- Все ассершены должны иметь читабельное пояснение ошибки
-- В качестве тест-раннера можно применять на свое усмотрение JUnit или TestNG.
+General project implementation guidelines:
 
-По итогу выполнения 3 заданий у тебя будет проект с примерами применения 3 самых популярных инструментов для тестирования API.
+- Use Java 21 for all code.
+- Non-test components (helpers, functional methods etc.) go in src folder.
+- Use SOLID, DRY, and KISS architectural principles. Design objects to minimize future modifications and error risks.
+- All tests must have descriptive names and include clear documentation via appropriate annotations.
+- You’re free to use either JUnit or TestNG as your test runner-whichever you prefer.
 
-### Задание 1. Работа с OkHttp
+At the end you should have a project with examples of using the 3 most popular tools for API testing.
 
-В рамках этого задания ты поймешь, как работать с дата-классами, их сериализацией и API в целом на примере OkHttp — самого базового и «легкого» из сегодняшних инструментов. В нем нет ничего лишнего, поэтому и использование его требует написания малого количества кода и достаточно несложно само по себе в плане синтаксиса.
+### Task 1. Working with OKHTTP
 
-1. Ознакомься с <https://reqres.in/> — это API мы будем тестировать во всех заданиях этого проекта. На этой же странице ты найдешь список методов, которые поддерживает данное API, и примеры ответов на них.
-1. Импортируй в проект все необходимые для работы OkHttp зависимости, а также Jackson.
-1. Напиши по одному позитивному и одному негативному тесту, проверяющему каждый из HTTP-методов данного API: GET, PUT, POST, DELETE. Для проброса запроса используй OkHttp, в качестве DTO создавай дата-классы, для сериализации которых применяй Jackson.
-1. Для сериализации тела запроса используй 2 метода: 
-    - сериализацию json-объекта как строки (передача json в сериализатор полностью как строковой переменной);
-    - составление json-а с добавлением полей и инициализацией каждого параметра построчно (сборка json по одному полю, с назначением значений по очереди: book.title = "Обитаемый остров";).
+In this task, you will learn how to work with data classes, their serialization, and APIs using OKHTTP, the simplest and most "lightweight" tool of all the options mentioned above. Its minimalist design means less code to write and an easy-to-understand syntax.
 
-_Рекомендации по выполнению задания_: 
+1. The API you will test in all tasks of this project is Review <https://reqres.in/>. On the same page, you’ll find a list of supported methods and example responses.
+2. Import the OKHTTP and Jackson dependencies.
+3. Write one positive and one negative test for each HTTP method (GET, PUT, POST, and DELETE). Use OKHTTP for requests and Jackson-serialized data classes as DTOs.
+4. Use two serialization methods:
+    1. Full JSON object as a string.
+    2. Field-by-field JSON construction: `book.title = "Обитаемый остров";`.
 
-- Используй Gradle в проекте для сборки и импорта зависимостей.
-- Используй библиотеку Lombok для более удобного создания дата-классов.
-- Для сериализации дата-классов используй библиотеку Jackson.
-- Создай базовый тест-класс (TestBase), в который помести инициализацию OkHttp-клиента в before-метод.
-- Для валидации того, пришел ли корректный ответ, создай в том же базовом классе универсальный метод для проверки успешности ответа.
-- DTO должны храниться в пакете main.
-- Над тестами должна быть аннотация DisplayName с читабельным описанием.
-- Все тесты и базовый класс пиши в отдельном пакете.
+**Recommendations for completing the task:**
 
-### Задание 2. Работа с REST Assured
+- Use Gradle for dependencies.
+- Use Lombok for data classes.
+- Use Jackson for serialization.
+- Create a TestBase class with an OKHTTP client initialization in the @Before method.
+- Create a universal response validation method in the base class.
+- Store DTOs in the main.
+- Use @DisplayName annotations that contain clear test descriptions.
+- Keep the tests and base class in a separate package.
 
-При выполнении этого задания на примере Java 17 record ты познакомишься с возможностями современных версий языка Java взаимодействовать с данными и научишься работать с Rest Assured — самым популярным на рынке инструментом для написания автотестов.
+### Task 2. REST-Assured with Java Records
 
-1. Импортируй в тот же проект все зависимости, отвечающие за работу REST Assured. 
-1. Опиши набор тестов из Задания 1 в новом пакете, при этом изменив сценарии 2–3 тестов (заменив входные значения или поменяв проверяемый параметр в негативном тесте) на REST Assured вместо OkHttp. Используй при этом теперь не дата-классы, а Java 17 record-классы.
+In this task, you will explore the data handling capabilities of modern Java using Java 17 records. You will also learn to work with Rest-Assured, the most popular tool on the market for writing automated tests.
 
-_Рекомендации по выполнению задания_: 
+1. Import REST-Assured dependencies.
+2. Reimplement the tests from Task 1 in a new package. Modify the scenarios for 2–3 tests by changing the input values or adjusting the checked parameter in a negative test. Use REST-Assured instead of OKHTTP and Java 17 record classes instead of data classes.
 
-- Используй Gradle в проекте для сборки и импорта зависимостей.
-- Для сериализации ответов в record-ы используй метод `.as()` библиотеки REST Assured.
-- Для валидации того, пришел ли корректный ответ, создай в том же базовом классе универсальный метод для проверки успешности ответа.
-- DTO должны храниться в пакете main.
-- Над тестами должна быть аннотация DisplayName с читабельным описанием.
-- Все тесты и базовый класс пиши в отдельном пакете.
+**Recommendations for completing the task:**
 
-### Задание 3. Работа с Retrofit
+- Use Gradle for dependencies.
+- Use the `.as()` method for record deserialization.
+- Reuse the base validation method.
+- Store DTOs in the main.
+- Use @DisplayName annotations that contain clear test descriptions.
+- Keep the tests and base class in a separate package.
 
-Теперь же у тебя будет возможность попробовать возможности альтернативного сериализатора ДТО, а также ты получишь опыт работы с Retrofit — непростым инструментом, однако предоставляющим самые большие возможности для масштабирования проекта.
+### Task 3. Retrofit with Gson
 
-1. Импортируй в тот же проект все зависимости, отвечающие за работу Retrofit и Gson. 
-1. Опиши набор тестов из Задания 1 в новом пакете, при этом изменив сценарии 2–3 тестов (заменив входные значения или поменяв проверяемый параметр в негативном тесте) на Retrofit вместо OkHttp. Используя теперь при этом для сериализации дата-классов Gson.
+Now, you will explore the capabilities of an alternative DTO serializer and gain hands-on experience with Retrofit, a powerful yet complex tool offering maximum project scalability potential.
 
-_Рекомендации по выполнению задания_: 
+1. Import all Retrofit and Gson dependencies into the same project.
+2. Reimplement the test suite from Task 1 in a new package. Modify the scenarios in 2–3 tests by changing the input values or adjusting the negative test parameters. Use Retrofit instead of OKHTTP and Gson for data class serialization.
 
-- Используй Gradle в проекте для сборки и импорта зависимостей.
-- Дата-классы из Задания 1 можно (и даже нужно) переиспользовать.
-- Для сериализации дата-классов используй библиотеку Gson: посмотри, какие необходимо создать вспомогательные классы для ее корректной работы.
-- Чтобы задать Retrofit-инфраструктуру, используй метод-сервис (в котором описаны все используемые методы API с их эндпоинтами), далее создай базовый класс, в котором опиши параметры инициализации Retrofit-клиента, и инициализируй его в before-методе класса теста. 
-- Над тестами должна быть аннотация DisplayName с читабельным описанием.
-- Все тесты и базовый класс пиши в отдельном пакете.
+**Recommendations for completing the task:**
 
-💡 [Нажми сюда](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624), **чтобы оставить отзыв на этот проект**. Это анонимно и поможет нашей команде «Школы 21» сделать обучение по этому проекту лучше. Рекомендуем заполнить опрос сразу после выполнения проекта.
+- Use Gradle for dependency management and project building.
+- Reuse the data classes from Task 1 (mandatory).
+- For Gson serialization, create the necessary helper classes and research the components required for proper Gson operation.
+- Implement a service interface that describes all API methods and endpoints.
+- Create a base class to configure the Retrofit client settings, (base URL, converters, etc.).
+- Initialize the Retrofit client in the @Before method of the test class.
+- Use @DisplayName annotations with clear test descriptions.
+- Keep all tests and base classes in a separate, dedicated package.
+
+💡 [Press here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave feedback on this project.** It's anonymous and will help our «School 21» team improve the learning experience. We recommend completing the survey immediately after finishing the project.
