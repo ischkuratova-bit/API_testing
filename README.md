@@ -29,20 +29,21 @@ In this project you'll explore which Java libraries are commonly used for API te
 
 ## 1.1. General instructions
 
-How to learn at «School 21»:
+How to learn at “School 21”:
 
-1. «School 21» might feel different from your previous educational experiences. It emphasizes high autonomy: you’re given a task, and you must complete it. Throughout the course, you are expected to delve deeper into the subject and solve problems. Use all available means to find information — the resources of the internet are limitless. Be mindful of your sources (for example, if you use AI tools): verify, think, analyze, and compare.
-2. You will need to present your solution to other students and receive feedback from them. Peer-to-peer (P2P) learning is a process where students exchange knowledge and experience, simultaneously acting as both mentors and learners. This way you can learn not only from materials but also from each other.
-3. Don’t hesitate to ask for help: around you are peers who are also navigating this path for the first time. Likewise, don’t be afraid to respond to requests for help — your experience is valuable and useful, so share it openly with others. Join RocketChat to stay updated with the latest community announcements.
-4. Your learning will be meaningless if you simply copy others’ solutions. If you receive help, always make sure you fully understand the _why_, _how_, and _purpose_ behind it. Don’t be afraid to make mistakes.
-5. If you’re stuck on something and feel like you’ve tried everything but still don’t know what to do — just take a break! Believe it or not, this advice has helped many professionals in their work. Step away, clear your mind, and the right solution might just come to you next time!
-6. The learning process is just as important as the result. It’s not just about solving the task — it’s about understanding _how_ to solve it.
+- Here, you’ll find a unique learning experience with a lot of freedom. You’re given a task and left to find your own way to solve it, using whatever resources work best for you — whether that’s the Internet or AI tools like GigaChat. Just be mindful of information quality: verify, think critically, analyze, and compare.
+- Peer-to-peer (P2P) learning is the exchange of knowledge and experience with peers, where everyone acts as both mentor and student. This approach allows you to gain a deeper understanding of the material by learning from one another.
+- Feel free to ask for help: around you are peers who are also navigating this path for the first time. Share your own experience and ideas with others.  Join Rocket.Chat to stay updated with the latest community announcements. 
+- Your learning is meaningless if you just copy someone else’s solutions. When receiving help from others, always make sure you fully understand the “why”, “how”, and “purpose” behind the solution. Don’t be afraid to make mistakes. 
+- Does the task seem impossible? Take a break, get some fresh air and clear your mind — this has helped many people. Maybe after that, the solution will come to you naturally.
+- The learning process is just as important as the result. It’s not just about completing the task — it’s about understanding HOW to solve it. 
 
 How to work with the project:
 
-1. Before starting, clone the project from GitLab into a repository of the same name.
-2. All code files must be created in the `src/` folder of the cloned repository.
-3. After cloning, create a `develop` branch and push changes to it in GitLab. Push to GitLab in the `develop` branch as well.
+- Before starting, clone the project from GitLab into a repository with the same name.
+- All files should be created inside the _src/_ folder of the cloned repository.
+- After cloning the project, create a _develop_ branch and do all your development there. Then, push the _develop_ branch to GitLab.
+- Your directory should not contain any files other than those specified in the assignments.
 
 ## Chapter 2
 
@@ -184,6 +185,24 @@ General project implementation guidelines:
 
 At the end you should have a project with examples of using the 3 most popular tools for API testing.
 
+
+**A key skill for an AQA specialist: working with AI tools**
+
+Another goal of the project is to help you effectively use modern AI tools to enhance your work.
+
+**A critically important rule:**
+ 1. First, complete the tasks manually—this is a mandatory requirement. Experienced specialists delegate tasks to AI only after they already know the solution themselves; AI is brought in to help optimize or generate similar work. Mark the results obtained manually, for example, as manual-solution.
+
+ 2. After completing the task independently, implement it using AI—mark these results as ai-assisted-solution.
+ 3. Compare the results—analyze what the AI did better and where it made mistakes.
+
+**Security, Ethics, Critical Thinking:**
+ 1. Never upload code containing real data, passwords, or commercial information to public AI models. In this training project, there is no such data, but the habit must be formed.
+ 2. Check all generated code snippets for vulnerabilities and compliance with company standards.
+
+ 3. In real-world work, AI makes mistakes constantly—it may generate code that looks good but doesn’t actually work. Verify all output results and correct them as needed.
+
+
 ### Task 1. Working with OKHTTP
 
 In this task, you will learn how to work with data classes, their serialization, and APIs using OKHTTP, the simplest and most "lightweight" tool of all the options mentioned above. Its minimalist design means less code to write and an easy-to-understand syntax.
@@ -206,9 +225,24 @@ In this task, you will learn how to work with data classes, their serialization,
 - Use @DisplayName annotations that contain clear test descriptions.
 - Keep the tests and base class in a separate package.
 
+**Generating data classes with AI (after manual implementation)**
+
+After you have manually created data classes for API responses, perform an experiment.
+
+1. Take a JSON response from the reqres.in API.
+2. Use an AI tool (YandexGPT, GigaChat, or the Codeium plugin in IDEA) to generate a Java class based on this JSON. The prompt can be as follows (improve it if necessary): *"Generate a Java class with Lombok @Data annotations based on this JSON: [paste JSON]."*
+3. Compare the generated class with the one you wrote manually.
+4. Prepare answers for the P2P-review:
+  - Did the data types chosen by AI match yours?
+  - Were there any errors in the generated code (for example, incorrect annotations)?
+  - How much time did manual class generation take, and how much did AI generation with subsequent review take?
+
+5. Save all results with the manual-solution and ai-assisted-solution labels.
+
+
 ### Task 2. REST-Assured with Java Records
 
-In this task, you will explore the data handling capabilities of modern Java using Java 17 records. You will also learn to work with Rest-Assured, the most popular tool on the market for writing automated tests.
+In this task, you will become familiar with the capabilities of modern Java language versions for working with data, using records as an example (available since Java 16; in the project, use Java 17 LTS), and learn to work with REST-Assured—one of the most popular tools for writing automated tests.
 
 1. Import REST-Assured dependencies.
 2. Reimplement the tests from Task 1 in a new package. Modify the scenarios for 2–3 tests by changing the input values or adjusting the checked parameter in a negative test. Use REST-Assured instead of OKHTTP and Java 17 record classes instead of data classes.
@@ -221,6 +255,26 @@ In this task, you will explore the data handling capabilities of modern Java usi
 - Store DTOs in the main.
 - Use @DisplayName annotations that contain clear test descriptions.
 - Keep the tests and base class in a separate package.
+
+**Transforming data classes into records with AI (after manual implementation)**
+
+1. You need to reuse the DTO from Task 1, as a Java 17 record.
+2. Ask AI to help with this transformation. For example: "Transform this Java class with @Data into a Java record: [paste class code]."
+3. Analyze the results:
+
+| Category | Actions |
+|----------|--------|
+| **Serialization Annotations** | <ul><li>Run the test with the AI-generated record.</li><li>If the test fails, analyze the error message. What does it indicate?</li><li>Study the Jackson documentation for working with records (start with the official FasterXML website).</li><li>What annotations are needed to correctly map the JSON field `first_name` to the field `firstName`?</li><li>Add the necessary annotations and verify that the test passes.</li></ul> |
+| **Library Compatibility** | <ul><li>Find information about which version of Jackson added support for records.</li><li>Does the Jackson version in your project meet the requirements? If not, update the dependency.</li></ul> |
+| **Lombok Annotations** | <ul><li>Check whether AI left any Lombok annotations in the record.</li><li>Investigate whether Lombok works with records (search the Lombok documentation).</li><li>Remove any unnecessary annotations if present.</li></ul> |
+| **Data Types** | <ul><li>Verify the field types in the generated record against the actual API responses (look at examples on [reqres.in](http://reqres.in)).</li><li>If AI made mistakes with types (for example, used string for id), correct them.</li><li>Consider why AI might have made this mistake. What in the JSON response could have confused it?</li></ul> |
+
+4. Prepare answers for the P2P review:
+  - Did AI successfully transform the class into a record?
+  - What syntax changes did you have to make manually?
+  - Did AI help handle all fields, or did you have to add some yourself?
+
+5. Save all results with the manual-solution and ai-assisted-solution labels.
 
 ### Task 3. Retrofit with Gson
 
@@ -239,5 +293,20 @@ Now, you will explore the capabilities of an alternative DTO serializer and gain
 - Initialize the Retrofit client in the @Before method of the test class.
 - Use @DisplayName annotations with clear test descriptions.
 - Keep all tests and base classes in a separate, dedicated package.
+
+*Research Question Before Starting: What Gson settings might be required for proper serialization/deserialization in your project? Try to find information about GsonConverterFactory and GsonBuilder. Do any settings need to be configured for fields with null values?*
+
+**Generating a retrofit interface (after manual implementation)**
+
+1. To work with Retrofit, you need an interface describing the API endpoints.
+2. Use AI to generate a draft of this interface. Formulate a prompt that solves the task to generate a Retrofit interface for the reqres.in endpoints. The prompt should specify the concrete paths: GET /users/{id}, POST /users, PUT /users/{id}, DELETE /users/{id}. Name the DTO as User. Save the prompt.
+3. Analyze the generated code, verify that AI did not forget:
+  - The @Path("id") annotation for methods with the id parameter
+  - The return type Call<User> (not just User)
+  - The correct HTTP methods for each endpoint
+
+4. Prepare answers for the P2P review: what needed to be fixed in the generated interface to make it work.
+5. Save all results with the manual-solution and ai-assisted-solution labels.
+
 
 💡 [Press here](https://new.oprosso.net/p/4cb31ec3f47a4596bc758ea1861fb624) **to leave feedback on this project.** It's anonymous and will help our «School 21» team improve the learning experience. We recommend completing the survey immediately after finishing the project.
