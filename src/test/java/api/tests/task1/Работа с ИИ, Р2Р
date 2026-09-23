@@ -1,0 +1,76 @@
+    Работа с ИИ: Сравнение подходов (для P2P-проверки)
+Эксперимент:
+Входные данные (JSON от GET https://reqres.in/api/users/2):
+
+JSON
+{
+  "data": {
+    "id": 2,
+    "email": "janet.weaver@reqres.in",
+    "first_name": "Janet",
+    "last_name": "Weaver",
+    "avatar": "https://reqres.in/img/faces/2-image.jpg"
+  },
+  "support": {
+    "url": "https://reqres.in/#support-heading",
+    "text": "To keep ReqRes free, contributions towards server costs are appreciated!"
+  }
+}
+
+Промпт для ИИ (YandexGPT / GigaChat):
+
+"Сгенерируй Java-класс с аннотациями Lombok @Data на основе этого JSON (код выше):
+Результат, сгенерированный ИИ:
+
+java
+import lombok.Data;
+
+@Data
+public class UserResponse {
+    private Data data; // <-- ПОТЕНЦИАЛЬНАЯ ОШИБКА
+    private Support support;
+
+    @Data
+    public static class Data {
+        private Integer id;
+        private String email;
+        private String first_name;
+        private String last_name;
+        private String avatar;
+    }
+
+    @Data
+    public static class Support {
+        private String url;
+        private String text;
+    }
+}
+
+    ОТВЕТЫ ДЛЯ P2P-проверки:
+
+1. Совпали ли типы данных, выбранные ИИ, с вашими?
+    Да, в целом совпали. ИИ корректно определил, что id должен быть типа Integer (а не String),
+ а остальные поля — String. Это показывает хорошее понимание структуры JSON нейросетью.
+
+2. Были ли в сгенерированном коде ошибки?
+    Да, были выявлены следующие проблемы, требующие ручной доработки:
+Конфликт имен: ИИ назвал внутренний класс Data.
+В Java это плохая практика, так как создает путаницу с java.sql.Date или просто ухудшает
+читаемость. Вручную я переименовала его в UserData.
+Отсутствие аннотаций Jackson: ИИ добавил только @Data. Для корректной работы с Jackson в
+ реальных проектах критически не хватает @NoArgsConstructor, @AllArgsConstructor и особенно
+  @JsonIgnoreProperties(ignoreUnknown = true), чтобы десериализация не падала при появлении
+  новых полей в API.
+Именование полей: ИИ оставил first_name и last_name. В Java принят camelCase (firstName).
+ Хотя Jackson может это обработать, лучше либо переименовать поля, либо добавить @JsonProperty
+ ("first_name").
+
+3. Сколько времени заняла генерация классов вручную и сколько — с помощью ИИ?
+   - Вручную: ~5–7 минут (включая обдумывание структуры, написание всех Lombok-аннотаций и
+    добавление @JsonIgnoreProperties).
+    - С помощью ИИ: ~2–3 минуты (10 секунд на генерацию + 2 минуты на исправление имени класса Data,
+ добавление недостающих аннотаций Jackson и приведение полей к camelCase).
+
+    Вывод: ИИ значительно ускоряет процесс создания шаблонного кода (boilerplate),
+    но сгенерированный код всегда требует валидации и доработки человеком под стандарты
+    конкретного проекта.

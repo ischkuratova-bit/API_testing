@@ -1,0 +1,76 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+group = 'ru.school21.example'
+version = '1.0-SNAPSHOT'
+
+ext {
+    restAssuredVersion = '5.4.0'// для 2 -ого задания
+    okhttpVersion = '4.12.0' // для 1 задания
+    jacksonVersion = '2.17.0'
+    retrofitVersion = '2.11.0' // задание 3
+    gsonVersion = '2.10.1' // задание3
+    lombokVersion = '1.18.34'
+    junitVersion = '5.10.3'
+}
+
+compileJava {
+    options.release = 21
+}
+
+compileTestJava {
+    options.release = 21
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+dependencies {
+    // Lombok
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // OKHTTP и Jackson
+    implementation "com.squareup.okhttp3:okhttp:${okhttpVersion}"
+    implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+
+    // REST-Assured -2-ое задание
+    testImplementation "io.rest-assured:rest-assured:${restAssuredVersion}"
+    testImplementation "io.rest-assured:json-schema-validator:${restAssuredVersion}"
+
+    // Retrofit и Gson -3-e задание
+    implementation "com.squareup.retrofit2:retrofit:${retrofitVersion}"
+    implementation "com.squareup.retrofit2:converter-gson:${retrofitVersion}"
+    implementation "com.google.code.gson:gson:${gsonVersion}"
+
+    // JUnit 5 (BOM + API)
+    testImplementation platform("org.junit:junit-bom:${junitVersion}")
+    testImplementation 'org.junit.jupiter:junit-jupiter-api' // 1-ое задание
+    testImplementation 'org.junit.jupiter:junit-jupiter-params' // 1-ое задание
+    testImplementation 'org.junit.jupiter:junit-jupiter'//2-ое, 3-е задания
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine' //2-ое, 3-е задания
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher' //2-ое, 3-е задания
+
+    // КРИТИЧЕСКИ ВАЖНО ДЛЯ GRADLE 9: Явно добавляем движок и лаунчер в runtime - 1-ое задание
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// ТОЛЬКО ОДИН блок test!
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}

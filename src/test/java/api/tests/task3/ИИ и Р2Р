@@ -1,0 +1,61 @@
+    1. Вопрос: Какие настройки Gson могут потребоваться для правильной сериализации/десериализации?
+
+    В Задании 1  использовали аннотации Jackson (@JsonProperty("first_name")).
+   Gson игнорирует аннотации Jackson. Чтобы не переписывать DTO из Задания 1 (как того требует условие),
+   мы можем настроить GsonBuilder с политикой именования полей LOWER_CASE_WITH_UNDERSCORES.
+   Это заставит Gson автоматически преобразовывать Java-поля в camelCase (например, firstName)
+   в JSON-поля в snake_case (first_name) и наоборот, без необходимости добавлять аннотации
+   @SerializedName в наши существующие классы.
+
+    2. Генерация интерфейса Retrofit с помощью ИИ (ai-assisted-solution)
+    Промпт для ИИ:
+    "Сгенерируй Java-интерфейс для Retrofit 2 для тестирования API reqres.in.
+    Конечные точки: GET /users, GET /users/{id}, POST /users, PUT /users/{id}, DELETE /users/{id}.
+    Используй классы DTO UserRequest и UserResponse. Методы должны возвращать Call<T>."
+
+    Oтвет ИИ:
+
+    public interface ReqresApiService {
+        @GET("users")
+        Call<UserResponse> getUsers(); // ОШИБКА 1: Нет @Query("page")
+
+        @GET("users/{id}")
+        UserResponse getUserById(int id); // ОШИБКА 2: Возвращает UserResponse, а не Call<UserResponse>
+
+        @POST("users")
+        Call<UserResponse> createUser(UserRequest request); // ОШИБКА 3: Отсутствует @Body
+
+        @PUT("users/{id}")
+        Call<UserResponse> updateUser(int id, UserRequest request); // ОШИБКА 4: Отсутствует @Path и @Body
+
+        @DELETE("users/{id}")
+        Call<UserResponse> deleteUser(int id); // ОШИБКА 5: Отсутствует @Path, и лучше возвращать Call<Void> для 204
+    }
+
+        Ответы для P2P-проверки:
+
+        1. Что нужно было исправить в сгенерированном интерфейсе, чтобы он заработал?
+    - Типы возвращаемых значений: ИИ часто возвращает сам DTO (UserResponse) вместо оберток
+    Call<UserResponse> или Response<UserResponse>, что ломает асинхронную/синхронную модель
+    Retrofit.
+    - Аннотации параметров: ИИ часто забывает добавить @Path("id") для путей с параметрами и @Body
+    для POST/PUT запросов. Без @Body Retrofit не знает, что объект нужно сериализовать в JSON.
+
+    - Query-параметры: Для GET /users ИИ может забыть добавить @Query("page") int page, жестко
+    зашивая путь или игнорируя пагинацию.
+    - DELETE метод: Для ответа 204 No Content правильнее возвращать Call<Void>,
+    а не Call<UserResponse>, хотя технически Retrofit переварит и второе.
+
+        2. Помог ли ИИ?
+    Да, ИИ дал хороший черновик структуры (правильные HTTP-методы @GET, @POST и базовые пути).
+    Однако финальная проверка человеком обязательна, так как ИИ регулярно упускает специфичные
+    для Retrofit аннотации (@Path, @Body, @Query), без которых код даже не скомпилируется.
+
+        Ключевые преимущества этого решения:
+    - Полное соблюдение условия: DTO из Задания 1 используются без изменений благодаря умной
+    настройке GsonBuilder.setFieldNamingPolicy().
+    - Чистота кода: Retrofit избавляет от ручного создания Request, RequestBody и парсинга
+    response.body().string().
+    - Безопасность типов: Использование Response<T> позволяет легко проверять
+    response.isSuccessful() и response.code() без выбрасывания исключений при HTTP-ошибках
+    (в отличие от .execute().body(), который вернет null при 404).
